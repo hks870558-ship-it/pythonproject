@@ -231,12 +231,12 @@ def main():
         print("      LIBRARY MANAGEMENT SYSTEM            ")
         print("===========================================")
 
-        print("1. Add Book.")
-        print("2. View All Book.")
-        print("3. Search Book.")
-        print("4. Issue Book.")
-        print("5. Return Book.")
-        print("6. View Issued Book.")
+        print("1. Add Book")
+        print("2. View All Book")
+        print("3. Search Book")
+        print("4. Issue Book")
+        print("5. Return Book")
+        print("6. View Issued Book")
         print("7. Exit")
 
         print("===========================================")
