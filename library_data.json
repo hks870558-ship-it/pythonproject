@@ -1,4 +1,35 @@
 {
-    "books": [],
+    "books": [
+        {
+            "id": "456867",
+            "name": "Conch Bearer",
+            "author": "Divakaruni",
+            "quantity": 2
+        },
+        {
+            "id": "630661",
+            "name": "The Alchemist",
+            "author": "Pablo Naruda",
+            "quantity": 6
+        },
+        {
+            "id": "630663",
+            "name": "Hindi Gadya",
+            "author": "Munshi Premchandra",
+            "quantity": 4
+        },
+        {
+            "id": "630664",
+            "name": "NCERT Maths",
+            "author": "Harswaroop Sharma",
+            "quantity": 4
+        },
+        {
+            "id": "630665",
+            "name": "Maths ICSE",
+            "author": "RS Agrawal",
+            "quantity": 4
+        }
+    ],
     "issued_books": []
 }
