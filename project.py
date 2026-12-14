@@ -272,7 +272,8 @@ def main():
         print("4. Issue Book")
         print("5. Return Book")
         print("6. View Issued Book")
-        print("7. Exit")
+        print("7. Delete Book")
+        print("8. Exit")
 
         print("===========================================")
 
@@ -291,6 +292,8 @@ def main():
         elif choice == "6":
             view_issued_books()
         elif choice == "7":
+            delete_book()
+        elif choice == "8":
             save_data()
             print("Thank you for using library management system!")
             break
