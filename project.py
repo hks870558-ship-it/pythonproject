@@ -219,6 +219,41 @@ def view_issued_books():
         print("Student ID:",record["student_id"])
         print("Book ID:", record["book_id"])
 
+#=================== DELETE BOOK =================
+
+def delete_book():
+
+    print("\n--- DELETE BOOK ---")
+
+    book_id = input("Enter Book ID to delete:")
+
+    if not book_id:
+        print("Book ID cannot be empty!")
+        return
+    for book in books:
+        if book["id"] == book_id:
+            for record in issued_books:
+                if record["book_id"] == book_id:
+                    print("Cannot delete this book!")
+                    print("This book is currently issued.")
+                    return
+
+                confirm = input("Are you want to delete this book? (yes/no):").strip().lower()
+
+                if confirm == "yes":
+                    books.remove(book)
+
+                    if save_data():
+                        print("Book deleted successfully!")
+                    else:
+                        print("Warning! Book deleted in memory, but saving failed!")
+                    return
+                else:
+                    print("Book deletion cancelled!")
+                    return
+    print("Book ID not found")             
+
+
 
 #=============== MAIN MENU =======================
 
