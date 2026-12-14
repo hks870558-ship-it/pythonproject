@@ -28,3 +28,55 @@ def load_data():
 
         books = data["books"]
         issued_books = data["issued_books"]
+
+#============= ADD BOOK ========================
+
+def add_book():
+    print("\n--- ADD NEW BOOK -----")
+
+    book_id = input("Enter Book ID: ")
+
+    for book in books:
+        if book["id"] == book_id:
+            print("Book ID already exists!")
+            return
+
+        name = input("Enter Book Name: ")
+        author = input("Enter Author Name: ")
+
+    try:
+        quantity = int(input("Enter Quantity: "))
+        if quantity <= 0:
+            print("Quantity must be positive!")
+            return
+
+    except ValueError:
+        print("Please enter a valid quantity!")
+        return
+
+    book = {
+        "id" : book_id,
+        "name" : name,
+        "author" : author,
+        "quantity" : quantity
+    }
+    books.append(book)
+    save_data()
+
+    print("Book Added Successfully!")
+
+#================== VIEW BOOKS ================
+def view_books():
+
+    print("\n--- ALL BOOKS ---")
+
+    if not books:
+        print("No books Available!")
+
+        return
+    for book in books:
+        print("============================")
+        print("Book ID :",book["id"])
+        print("Book Name :",book["name"])
+        print("Author:", book["author"])
+        print("Available Quantiy:", book["quantity"])
