@@ -9,13 +9,19 @@ import json
 
 #============        DATA STORAGE     ============
 books = []
-issued_book = []
+issued_books = []
 
 # ================ SAVE DATA =====================
 def save_data():
     data = {"books" : "book" , "issued_books" : "issued_book"}
-    with open("library_data.json" , "w") as file:
-        json.dump(data, file, indent=4)
+    try:
+        with open("library_data.json" , "w", encoding="utf-8") as file:
+            json.dump(data, file, indent=4)
+
+        print("Data saved successfully!")
+        return True
+    except OSError:
+        print("Eror: Unable to save data!")
 
 
 #============== LOAD DATA ========================
@@ -23,26 +29,42 @@ def save_data():
 def load_data():
     global books, issued_books
     if os.path.exists("library_data.json"):
-        with open("library_data.json", "r") as file :
-            data = json.load(file)
+        try:
+            with open("library_data.json", "r", encoding="utf-8") as file :
+                data = json.load(file)
 
-        books = data["books"]
-        issued_books = data["issued_books"]
+            books = data["books"]
+            issued_books = data["issued_books"]
+
+            print("Data loaded successfully!")
+        except (json.JSONDecodeError, KeyError,TypeError):
+            print("Eror: Invalid Libraty Data!")
+            books = []
+            issued_books = []
+        except OSError:
+            print("Error: Unable to read data file!")
 
 #============= ADD BOOK ========================
 
 def add_book():
     print("\n--- ADD NEW BOOK -----")
 
-    book_id = input("Enter Book ID: ")
+    book_id = input("Enter Book ID: ").strip()
 
+    if not book_id:
+        print("Book ID cannot be empty!")
+        return
     for book in books:
         if book["id"] == book_id:
             print("Book ID already exists!")
             return
 
-        name = input("Enter Book Name: ")
-        author = input("Enter Author Name: ")
+    name = input("Enter Book Name: ")
+    author = input("Enter Author Name: ")
+
+    if not name or not author:
+        print("Book name and author cannot be empty!")
+        return
 
     try:
         quantity = int(input("Enter Quantity: "))
@@ -142,7 +164,7 @@ def issue_book():
 def  return_book():
     print("\n --- RETURN BOOK ---")
 
-    student_id = input("Enter Student ID: ")
+    student_name = input("Enter Student name: ")
     book_id = input("Enter Book ID: ")
 
     for record in issued_books:
