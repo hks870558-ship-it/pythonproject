@@ -80,3 +80,59 @@ def view_books():
         print("Book Name :",book["name"])
         print("Author:", book["author"])
         print("Available Quantiy:", book["quantity"])
+
+#============ SEARCH BOOK ========================
+
+def search_book():
+    print("\n--- SEARCH BOOK ---")
+
+    keyword = input("Enter Book ID or Name: ").lower()
+
+    found = False
+
+    for book in books:
+        if (keyword ==  book["id"].lower() or keyword in book["name"].lower()):
+            print("\nBook Found!")
+            print("ID:", book["id"])
+            print("Name:", book["name"])
+            print("Author:", book["author"])
+            print("Quantity:", book["quantity"])
+
+            found = True
+    if not found:
+        print("Book not found!")
+
+#=============== ISSUE BOOK ======================
+def issue_book():
+    print("\n--- ISSUE BOOK ---")
+
+    book_id = input("Enter Book ID: ")
+    student_name = input("Enter Student Name: ")
+    student_id = input("Enter Student ID: ")
+
+    for book in books:
+
+        if book["id"] == book_id:
+            if book["quantity"] > 0:
+                for record in issued_books:
+                    if (record["student_id"] == student_id and record["book_id"] == book_id ):
+                        print("This student has already this book")
+                        return
+                book["quantity"] -= 1
+
+                record = {
+                    "book_id" : book_id,
+                    "book_name": book["name"],
+                    "student_name": student_name,
+                    "student_id" : student_id
+                }   
+
+                issued_books.append(record)
+                save_data()
+
+                print("Book issued successfully!")
+                return
+            else:
+                print("Book is currently unavailable!")
+                return
+    print("Book ID not found!")
