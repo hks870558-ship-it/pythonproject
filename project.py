@@ -136,3 +136,87 @@ def issue_book():
                 print("Book is currently unavailable!")
                 return
     print("Book ID not found!")
+
+#============ RETURN BOOK =================
+
+def  return_book():
+    print("\n --- RETURN BOOK ---")
+
+    student_id = input("Enter Student ID: ")
+    book_id = input("Enter Book ID: ")
+
+    for record in issued_books:
+        if record["student_id"] == student_id and record["book_id"] == book_id:
+            for book in books:
+                if book["id"] == book_id:
+                    book["quantity"] += 1
+                    issued_books.remove(record)
+                    save_data()
+
+                    print("Book returned successfully!")
+
+                    return
+    print("No matching issued record found!")
+
+#================= ISSUED BOOKS =============
+def view_issued_books():
+    print("\n--- ISSUED BOOK ---")
+
+    if not issued_books:
+        print("No books are currently issued!")
+
+        return
+    for record in issued_books:
+        print("========================")
+        print("Book:", record["book_name"])
+        print("Student:", record["student_name"])
+        print("Student ID:",record["student_id"])
+        print("Book ID:", record["book_id"])
+
+
+#=============== MAIN MENU =======================
+
+def main():
+    load_data()
+
+    while True:
+
+        print("\n=========================================")
+        print("      LIBRARY MANAGEMENT SYSTEM            ")
+        print("===========================================")
+
+        print("1. Add Book.")
+        print("2. View All Book.")
+        print("3. Search Book.")
+        print("4. Issue Book.")
+        print("5. Return Book.")
+        print("6. View Issued Book.")
+        print("7. Exit")
+
+        print("===========================================")
+
+        choice = input("Enter your choice(1-7):")
+
+        if choice == "1":
+            add_book()
+        elif choice == "2":
+            view_books()
+        elif choice == "3":
+            search_book()
+        elif choice == "4":
+            issue_book()
+        elif choice == "5":
+            return_book()
+        elif choice == "6":
+            view_issued_books()
+        elif choice == "7":
+            save_data()
+            print("Thank you for using library management system!")
+        else:
+            print("Invalid Choice! Try Again")
+
+#==================== PROGRAM START ==============
+
+if __name__ == "__main__":
+    main()
+
