@@ -13,7 +13,7 @@ issued_books = []
 
 # ================ SAVE DATA =====================
 def save_data():
-    data = {"books" : "book" , "issued_books" : "issued_book"}
+    data = {"books" : "book" , "issued_books" : "issued_books"}
     try:
         with open("library_data.json" , "w", encoding="utf-8") as file:
             json.dump(data, file, indent=4)
@@ -125,39 +125,50 @@ def search_book():
         print("Book not found!")
 
 #=============== ISSUE BOOK ======================
+
 def issue_book():
     print("\n--- ISSUE BOOK ---")
 
-    book_id = input("Enter Book ID: ")
-    student_name = input("Enter Student Name: ")
-    student_id = input("Enter Student ID: ")
+    book_id = input("Enter Book ID: ").strip()
+    student_name = input("Enter Student Name: ").strip()
+    student_id = input("Enter Student ID: ").strip()
+
+    if not book_id or not student_name or not student_id:
+        print("All fields are required!")
+        return
 
     for book in books:
 
         if book["id"] == book_id:
-            if book["quantity"] > 0:
-                for record in issued_books:
-                    if (record["student_id"] == student_id and record["book_id"] == book_id ):
-                        print("This student has already this book")
-                        return
-                book["quantity"] -= 1
 
-                record = {
-                    "book_id" : book_id,
-                    "book_name": book["name"],
-                    "student_name": student_name,
-                    "student_id" : student_id
-                }   
-
-                issued_books.append(record)
-                save_data()
-
-                print("Book issued successfully!")
-                return
-            else:
+            if book["quantity"] <= 0:
                 print("Book is currently unavailable!")
                 return
+
+            for record in issued_books:
+                if (record["student_id"] == student_id
+                    and record["book_id"] == book_id):
+
+                    print("This student already has this book!")
+                    return
+
+            book["quantity"] -= 1
+
+            record = {
+                "book_id": book_id,
+                "book_name": book["name"],
+                "student_name": student_name,
+                "student_id": student_id
+            }
+
+            issued_books.append(record)
+            save_data()
+
+            print("Book issued successfully!")
+            return
+
     print("Book ID not found!")
+
 
 #============ RETURN BOOK =================
 
@@ -182,8 +193,8 @@ def  return_book():
                     print("Book returned successfully!")
 
                     return
-        print("Error: Original book record not found!")
-        return
+            print("Error: Original book record not found!")
+            return
 
     print("No matching issued record found!")
 
