@@ -164,8 +164,12 @@ def issue_book():
 def  return_book():
     print("\n --- RETURN BOOK ---")
 
-    student_name = input("Enter Student name: ")
-    book_id = input("Enter Book ID: ")
+    student_id = input("Enter Student ID: ").strip()
+    book_id = input("Enter Book ID: ").strip()
+
+    if not student_id or not book_id:
+        print("Student ID and Book ID are required!")
+        return
 
     for record in issued_books:
         if record["student_id"] == student_id and record["book_id"] == book_id:
@@ -178,6 +182,9 @@ def  return_book():
                     print("Book returned successfully!")
 
                     return
+        print("Error: Original book record not found!")
+        return
+
     print("No matching issued record found!")
 
 #================= ISSUED BOOKS =============
@@ -234,6 +241,7 @@ def main():
         elif choice == "7":
             save_data()
             print("Thank you for using library management system!")
+            break
         else:
             print("Invalid Choice! Try Again")
 
