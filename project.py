@@ -13,15 +13,21 @@ issued_books = []
 
 # ================ SAVE DATA =====================
 def save_data():
-    data = {"books" : "book" , "issued_books" : "issued_books"}
+    data = {
+        "books": books,
+        "issued_books": issued_books
+    }
+
     try:
-        with open("library_data.json" , "w", encoding="utf-8") as file:
+        with open("library_data.json", "w", encoding="utf-8") as file:
             json.dump(data, file, indent=4)
 
         print("Data saved successfully!")
         return True
+
     except OSError:
-        print("Eror: Unable to save data!")
+        print("Error: Unable to save data!")
+        return False
 
 
 #============== LOAD DATA ========================
